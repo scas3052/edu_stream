@@ -14,16 +14,19 @@ import org.edustream.app.ui.settings.AdBlockerDemoTools
 import org.edustream.app.ui.settings.DeveloperScreen
 import org.edustream.app.ui.settings.SettingsScreen
 import org.edustream.app.ui.watch.WatchScreen
+import org.edustream.app.ui.youtube.YouTubePlayerScreen
 
 object Routes {
     const val KEY = "key?change={change}"
     const val HOME = "home"
     const val WATCH = "watch/{id}"
+    const val YOUTUBE_WATCH = "ytwatch/{id}"
     const val SETTINGS = "settings"
     const val DEVELOPER = "developer"
     const val AD_BLOCKER = "adblocker"
     fun key(change: Boolean) = "key?change=$change"
     fun watch(id: String) = "watch/${android.net.Uri.encode(id)}"
+    fun youtubeWatch(id: String) = "ytwatch/${android.net.Uri.encode(id)}"
 }
 
 @Composable
@@ -47,6 +50,7 @@ fun AppNavHost(graph: AppGraph) {
         composable(Routes.HOME) {
             HomeContainer(
                 onOpenVideo = { nav.navigate(Routes.watch(it)) { launchSingleTop = true } },
+                onOpenYouTubeVideo = { nav.navigate(Routes.youtubeWatch(it)) { launchSingleTop = true } },
                 onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                 onChangeKey = { nav.navigate(Routes.key(change = true)) },
             )
@@ -54,6 +58,9 @@ fun AppNavHost(graph: AppGraph) {
         composable(Routes.WATCH, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
             val id = entry.arguments?.getString("id").orEmpty()
             WatchScreen(videoId = id, onBack = { nav.popBackStack() })
+        }
+        composable(Routes.YOUTUBE_WATCH, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
+            YouTubePlayerScreen(videoId = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(

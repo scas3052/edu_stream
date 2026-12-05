@@ -14,8 +14,12 @@ import javax.crypto.spec.GCMParameterSpec
  * Stores the student's API key encrypted with an AES-256-GCM key that lives in the Android Keystore
  * (hardware-backed where available). The plain key never touches disk; it is kept in memory while the app runs.
  */
-class SecureKeyStore(context: Context) {
-    private val prefs = context.getSharedPreferences("secure_store", Context.MODE_PRIVATE)
+class SecureKeyStore(
+    context: Context,
+    prefsName: String = "secure_store",
+    private val alias: String = "edustream_api_key",
+) {
+    private val prefs = context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
     @Volatile private var cached: String? = null
 
     fun hasKey(): Boolean = apiKey() != null
@@ -54,10 +58,10 @@ class SecureKeyStore(context: Context) {
 
     private fun secretKey(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
+        (ks.getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         generator.init(
-            KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
                 .setKeySize(256)
@@ -67,7 +71,6 @@ class SecureKeyStore(context: Context) {
     }
 
     private companion object {
-        const val ALIAS = "edustream_api_key"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val KEY_CT = "api_key_ct"
         const val KEY_IV = "api_key_iv"

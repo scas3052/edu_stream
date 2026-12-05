@@ -15,6 +15,7 @@ import org.edustream.app.data.SecureKeyStore
 import org.edustream.app.data.VideoApi
 import org.edustream.app.data.VideoRepository
 import org.edustream.app.data.mock.MockBackend
+import org.edustream.app.data.youtube.YouTubeRepository
 import org.edustream.app.playback.MediaItemFactory
 import org.edustream.app.playback.PlaybackUiPresence
 
@@ -35,6 +36,7 @@ class AppGraph(app: Application) {
     val api = VideoApi(http.api, settings, network)
     val repository = VideoRepository(api)
     val resumeStore = ResumeStore(app)
+    val youtube = YouTubeRepository(app)
     val mediaItems = MediaItemFactory(repository)
     val uiPresence = PlaybackUiPresence()
 

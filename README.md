@@ -46,11 +46,20 @@ screen "ADVERTISEMENT" spots with beeping audio, impossible to miss if one gets 
 ## 2b. Lessons and YouTube tabs
 
 The app opens on two bottom tabs. **Lessons** shows the key entry until a key is saved, then the school's lessons.
-**YouTube** is YouTube's own mobile site inside the app (home, Explore, Shorts, search, comments, likes, sharing), so
-students can watch YouTube without leaving the app. YouTube's ads play as normal and the app's ad blocker is not involved
-(a WebView does not use the app's network stack). Back goes back inside YouTube; the player's fullscreen button works;
-links to other sites open in the browser. Google may refuse sign-in inside embedded browsers, so liking, commenting
-and subscribing may need the YouTube app. No API key is needed for this tab.
+**YouTube** is a YouTube-style home loaded with a **YouTube Data API v3 key** (enter it in the tab; it is stored encrypted
+on the device). It has topic chips (For you, Trending, Learn, Science, Math, ...), search, and a watch page that plays the
+video in YouTube's official embedded player with an **Up next** list.
+
+* **Recommendations:** every video opened is saved to a watch history on the device (last 150; *Watched* chip, *Clear
+  history*). *For you* and *Up next* are ranked from that history: videos from the channels and about the topics you watch
+  most, recent watches count more (a watch's weight halves every 14 days), already-watched videos are dropped and no
+  channel fills the top. See `app/src/main/java/org/edustream/app/data/youtube/Recommender.kt`. Until there is history,
+  *For you* shows trending videos.
+* **Quota:** results are cached for 30 minutes. A search costs 100 units of the default 10,000 per day; a refresh of
+  *For you* costs about 100, trending and channel uploads cost 1-2.
+* YouTube's own ads play as normal and the app's ad blocker is not involved (the embedded player does not use the app's
+  network stack). Liking, commenting and subscribing need a signed-in YouTube account, so the watch page offers *Share*
+  and *Open in YouTube*.
 
 ## 3. Check the ad blocker
 

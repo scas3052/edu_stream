@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import org.edustream.app.data.youtube.YtVideo
 import org.edustream.app.data.youtube.subtitle
-import org.edustream.app.data.youtube.watchUrl
 import org.edustream.app.ui.LocalGraph
 
 /** Watch page: YouTube's embedded player on top, then "Up next" recommended from the watch history. */
@@ -57,17 +56,23 @@ fun YouTubePlayerScreen(videoId: String, onBack: () -> Unit) {
     var video by remember { mutableStateOf<YtVideo?>(null) }
     var upNext by remember { mutableStateOf<List<YtVideo>>(emptyList()) }
     var loadingNext by remember { mutableStateOf(false) }
+    var detailsError by remember { mutableStateOf<String?>(null) }
+    var playerError by remember { mutableStateOf<String?>(null) }
     val fullscreen = rememberFullscreenState()
+    val watchUrl = "https://www.youtube.com/watch?v=$current"
 
     LaunchedEffect(current) {
         video = null
         upNext = emptyList()
+        detailsError = null
+        playerError = null
         loadingNext = true
         val v = try {
             repo.video(current)
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            detailsError = e.message ?: "Couldn't load the video details."
             null
         }
         video = v
@@ -92,33 +97,43 @@ fun YouTubePlayerScreen(videoId: String, onBack: () -> Unit) {
             )
         }) { padding ->
             Column(Modifier.fillMaxSize().padding(padding)) {
-                YouTubeEmbed(current, fullscreen, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                YouTubeEmbed(current, fullscreen, Modifier.fillMaxWidth().aspectRatio(16f / 9f), onError = { playerError = it })
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
-                    video?.let { v ->
-                        item {
-                            Column(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    item {
+                        Column(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            video?.let { v ->
                                 Text(v.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                                 Text(v.subtitle(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                                    OutlinedButton(onClick = {
-                                        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                                            .putExtra(Intent.EXTRA_TEXT, "${v.title}\n${v.watchUrl()}")
-                                        context.startActivity(Intent.createChooser(send, "Share"))
-                                    }) {
-                                        Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                                        Text("  Share")
+                            }
+                            playerError?.let {
+                                Text("The player couldn't load: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            }
+                            detailsError?.let {
+                                Text("YouTube said: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            }
+                            Text(
+                                "If the video stays black, it may not allow embedding. Use Open in YouTube to watch it there.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                                OutlinedButton(onClick = {
+                                    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                                        .putExtra(Intent.EXTRA_TEXT, "${video?.title.orEmpty()}\n$watchUrl".trim())
+                                    context.startActivity(Intent.createChooser(send, "Share"))
+                                }) {
+                                    Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Text("  Share")
+                                }
+                                // like, comment and subscribe need a signed-in YouTube account: do those in the YouTube app
+                                OutlinedButton(onClick = {
+                                    try {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(watchUrl)))
+                                    } catch (_: ActivityNotFoundException) {
+                                        // no app can open the link
                                     }
-                                    // like, comment and subscribe need a signed-in YouTube account: do those in the YouTube app
-                                    OutlinedButton(onClick = {
-                                        try {
-                                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(v.watchUrl())))
-                                        } catch (_: ActivityNotFoundException) {
-                                            // no app can open the link
-                                        }
-                                    }) {
-                                        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
-                                        Text("  Open in YouTube")
-                                    }
+                                }) {
+                                    Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Text("  Open in YouTube")
                                 }
                             }
                         }

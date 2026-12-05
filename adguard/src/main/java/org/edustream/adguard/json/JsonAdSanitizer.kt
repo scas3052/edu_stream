@@ -488,7 +488,7 @@ class JsonAdSanitizer(
                 is JsonArray -> {
                     val nv = cleanArray(el, childPath, ctx, depth + 1, owner)
                     if (nv !== el) changed = true
-                    out += nv
+                    out.add(nv)
                 }
             }
         }

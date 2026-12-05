@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "description": "Default EduStream ad-detection rules. Pattern-based only: generic ad-industry vocabulary (IAB VAST/VMAP/OMID terms, SCTE-35 and HLS/DASH ad signalling, tracking-pixel and ad-tag URL shapes). It deliberately contains no list of ad servers or ad domains. Weights are additive evidence; an item is removed only when its total reaches the threshold.",
+  "thresholds": {
+    "removeMember": 1.0,
+    "removeContentItem": 1.3,
+    "blockRequest": 1.2,
+    "blockPlayerMedia": 2.5,
+    "learn": 1.8,
+    "streamRemove": 1.0,
+    "maxStreamRemovalFraction": 0.6,
+    "durationToleranceSeconds": 2.5,
+    "durationTolerancePercent": 3.0
+  },
+  "keyTerms": {
+    "exact": {
+      "ad": 1.0, "ads": 1.0, "adv": 0.8, "advert": 1.0, "adverts": 1.0,
+      "vast": 1.0, "vmap": 1.0, "vpaid": 1.0, "simid": 0.9, "omid": 0.9, "ima": 0.6,
+      "preroll": 1.0, "midroll": 1.0, "postroll": 1.0,
+      "impression": 1.0, "impressions": 1.0, "imp": 0.6, "imps": 0.6,
+      "beacon": 0.9, "beacons": 0.9, "pixel": 0.8, "pixels": 0.8,
+      "tracking": 0.8, "tracker": 0.8, "trackers": 0.8,
+      "clickthrough": 1.0, "clicktracking": 1.0, "clicktracker": 1.0,
+      "quartile": 0.7, "quartiles": 0.7, "viewability": 0.9,
+      "creative": 0.5, "creatives": 0.6, "companion": 0.5, "companions": 0.5,
+      "campaign": 0.5, "campaigns": 0.5, "cpm": 0.9, "cpc": 0.9, "bid": 0.6, "bids": 0.6, "bidder": 0.8, "auction": 0.6,
+      "banner": 0.6, "banners": 0.6, "interstitial": 0.9, "interstitials": 0.9, "overlay": 0.3,
+      "commercial": 0.6, "commercials": 0.8, "affiliate": 0.8, "utm": 0.8,
+      "analytics": 0.6, "telemetry": 0.6, "heartbeat": 0.8, "ping": 0.5, "pings": 0.5,
+      "targeting": 0.6, "dfp": 0.9, "adsense": 1.0, "adx": 0.9,
+      "slot": 0.3, "slots": 0.3, "placement": 0.3, "placements": 0.4
+    },
+    "prefix": {
+      "advert": 1.0, "sponsor": 1.0, "promo": 0.7,
+      "adbreak": 1.0, "adpod": 1.0, "adtag": 1.0, "adunit": 1.0, "adslot": 1.0, "adserver": 1.0,
+      "adsystem": 1.0, "adplacement": 1.0, "adschedule": 1.0, "adconfig": 1.0, "adtimeline": 1.0,
+      "admarker": 1.0, "adcue": 1.0, "adtitle": 1.0, "adparam": 1.0, "adrequest": 1.0, "adresponse": 1.0,
+      "adcontent": 1.0, "adurl": 1.0, "adsurl": 1.0, "adinfo": 1.0, "adsinfo": 1.0, "adslots": 1.0,
+      "preroll": 1.0, "midroll": 1.0, "postroll": 1.0,
+      "impression": 1.0, "clickthrough": 1.0, "clicktrack": 1.0, "skipoffset": 0.9,
+      "monetiz": 1.0, "monetis": 1.0, "viewabilit": 0.9, "trackingevent": 1.0, "trackingpixel": 1.0
+    }
+  },
+  "protectiveKeyTerms": [
+    "chapter", "chapters", "caption", "captions", "subtitle", "subtitles", "transcript", "lesson", "lessons",
+    "quiz", "teacher", "course", "license", "licence", "copyright", "commons", "attribution", "glossary",
+    "note", "notes", "resource", "resources", "exercise", "exercises", "worksheet", "answer", "question", "questions"
+  ],
+  "protectedKeys": [
+    "error", "errors", "message", "messages", "code", "status", "statuscode", "ok", "success",
+    "permission", "permissions", "access", "accesslevel", "authorized", "authorization", "auth",
+    "entitlement", "entitlements", "allowed", "scope", "scopes", "subject", "subjects",
+    "key", "apikey", "keyinfo", "keylabel", "token", "expires", "expiresat", "expiry", "quota", "ratelimit",
+    "page", "pages", "pagination", "paging", "cursor", "nextcursor", "next", "prev", "previous",
+    "total", "totalcount", "count", "pagesize", "perpage"
+  ],
+  "contentFields": {
+    "id": ["id", "videoid", "vid", "uuid", "guid", "slug", "contentid", "lessonid", "mediaid"],
+    "title": ["title", "name", "videotitle", "headline", "lessontitle"],
+    "media": ["streamurl", "stream", "hls", "hlsurl", "dash", "dashurl", "manifest", "manifesturl", "playbackurl", "videourl", "video", "mediaurl", "media", "src", "source", "sources", "file", "mp4", "mp4url", "url", "playback"],
+    "thumbnail": ["thumbnail", "thumbnailurl", "thumb", "thumburl", "image", "imageurl", "img", "poster", "posterurl", "cover", "coverimage", "thumbnails", "artwork", "preview", "previewimage"],
+    "duration": ["duration", "durationseconds", "durationsec", "durationsecs", "durationms", "durationmillis", "length", "lengthseconds", "runtime", "len"],
+    "core": [
+      "description", "desc", "summary", "details", "about", "synopsis", "category", "topic", "subject", "genre",
+      "course", "unit", "section", "tags", "teacher", "author", "instructor", "creator", "channel", "owner", "presenter",
+      "publishedat", "published", "date", "createdat", "updatedat", "uploaddate", "releasedate",
+      "sourceurl", "shareurl", "share", "originalurl", "weburl", "permalink", "pageurl", "link", "watchurl", "canonicalurl", "publicurl",
+      "language", "lang", "level", "grade", "chapters", "captions", "subtitles", "tracks", "texttracks", "transcript",
+      "width", "height", "aspectratio", "quality", "qualities", "resolution", "bitrate", "type", "kind", "format"
+    ],
+    "containers": ["related", "relatedvideos", "recommendations", "similar", "upnext", "suggested", "more", "sources", "captions", "subtitles", "tracks", "texttracks", "chapters", "playback", "media", "stream"]
+  },
+  "typeKeys": ["type", "kind", "itemtype", "contenttype", "format", "slottype", "placementtype", "variant", "typename", "objecttype", "entrytype", "cardtype", "layout", "template", "renderer"],
+  "adTypeValues": [
+    "ad", "ads", "advert", "adverts", "advertisement", "advertisements", "sponsored", "sponsor", "sponsorship",
+    "promo", "promos", "promoted", "promotion", "promotional", "commercial", "preroll", "midroll", "postroll",
+    "banner", "interstitial", "adbreak", "adslot", "adunit", "adpod", "companion", "overlayad", "displayad",
+    "videoad", "nativead", "sponsoredcontent", "promotedcontent"
+  ],
+  "vastSchemaKeys": ["impression", "impressions", "creative", "creatives", "mediafile", "mediafiles", "trackingevents", "tracking", "clickthrough", "clicktracking", "adsystem", "adtitle", "wrapper", "inline", "skipoffset", "companionads", "verification", "verifications", "vastadtaguri", "adverifications"],
+  "scheduleTimeKeys": ["offset", "timeoffset", "start", "starttime", "startsec", "startseconds", "startms", "at", "position", "cuepoint", "time", "insertat"],
+  "scheduleDurationKeys": ["duration", "durationsec", "durationseconds", "durationms", "length", "len", "maxduration", "dur"],
+  "url": {
+    "hostTerms": {
+      "exact": {
+        "ad": 0.6, "ads": 0.7, "adserver": 0.9, "adsrv": 0.9, "adservice": 0.9, "adservices": 0.9, "advert": 0.8,
+        "adtech": 0.8, "adnet": 0.8, "adnetwork": 0.8, "track": 0.6, "tracking": 0.6, "tracker": 0.6, "trk": 0.5,
+        "pixel": 0.6, "px": 0.3, "beacon": 0.7, "beacons": 0.7, "metrics": 0.4, "metric": 0.4, "analytics": 0.5,
+        "telemetry": 0.5, "stats": 0.3, "stat": 0.3, "events": 0.3, "log": 0.2, "logs": 0.2, "collect": 0.5,
+        "collector": 0.5, "clk": 0.5, "click": 0.5, "clicks": 0.5, "imp": 0.5, "imps": 0.5, "sponsor": 0.8,
+        "promo": 0.6, "banner": 0.6, "banners": 0.6, "vast": 0.9, "vmap": 0.9, "bid": 0.5, "rtb": 0.8, "ssp": 0.7,
+        "dsp": 0.7, "affiliate": 0.7, "syndication": 0.6
+      },
+      "prefix": {
+        "advert": 0.8, "adserv": 0.9, "adsrv": 0.9, "sponsor": 0.8, "promo": 0.6, "track": 0.5, "metric": 0.4,
+        "analytic": 0.5, "telemetr": 0.5, "beacon": 0.7, "pixel": 0.6, "click": 0.4, "adnet": 0.8, "adtech": 0.8, "adsys": 0.9
+      }
+    },
+    "hostIgnore": ["www", "cdn", "api", "static", "media", "video", "videos", "img", "images", "assets", "files", "content", "edge", "origin", "stream", "streaming", "storage", "com", "net", "org", "edu", "io", "co", "mock", "local"],
+    "pathTerms": {
+      "exact": {
+        "ad": 0.6, "ads": 0.7, "adv": 0.5, "advert": 0.8, "adserver": 0.9, "pagead": 0.9, "adview": 0.9, "adclick": 0.9,
+        "vast": 1.0, "vmap": 1.0, "vpaid": 1.0, "impression": 0.8, "impressions": 0.8, "imp": 0.7, "beacon": 0.8,
+        "beacons": 0.8, "pixel": 0.7, "track": 0.6, "tracking": 0.6, "tracker": 0.6, "click": 0.4, "clk": 0.5,
+        "collect": 0.5, "event": 0.3, "events": 0.3, "ping": 0.6, "hb": 0.3, "heartbeat": 0.7, "sponsor": 0.7,
+        "sponsored": 0.7, "promo": 0.5, "promos": 0.5, "creative": 0.5, "creatives": 0.6, "banner": 0.5, "banners": 0.5,
+        "preroll": 0.9, "midroll": 0.9, "postroll": 0.9, "commercial": 0.6, "commercials": 0.6, "interstitial": 0.7,
+        "adbreak": 0.9, "spot": 0.3, "spots": 0.4, "quartile": 0.6, "viewability": 0.8, "omid": 0.8, "utm": 0.4
+      },
+      "prefix": {
+        "advert": 0.8, "sponsor": 0.7, "adbreak": 0.9, "adserv": 0.9, "adtag": 0.9, "preroll": 0.9, "midroll": 0.9,
+        "postroll": 0.9, "impression": 0.8, "clickthrough": 0.8, "clicktrack": 0.8, "trackingpixel": 0.9
+      }
+    },
+    "fileNamePatterns": [
+      "^(pixel|1x1|blank|clear|spacer|beacon|trans|transparent|p|t|b|e|i|px|__utm|tr|imp|log)\\.(gif|png|jpg)$",
+      "^(imp|impression|track|tracking|event|events|ping|collect|beacon|hb|heartbeat|pixel|clk|click|log|view)$"
+    ],
+    "fileNameWeight": 0.8,
+    "queryKeys": {
+      "correlator": 0.8, "cust_params": 0.8, "iu": 0.4, "sz": 0.3, "ad_type": 0.8, "adtype": 0.8, "adunit": 0.8,
+      "ad_rule": 0.8, "description_url": 0.6, "vpos": 0.6, "vad_type": 0.8, "pod": 0.3, "ppos": 0.5, "cmsid": 0.5,
+      "gdfp_req": 0.9, "impl": 0.3, "unviewed_position_start": 0.8, "output": 0.1, "cb": 0.3, "cachebuster": 0.6,
+      "cache_buster": 0.6, "ord": 0.3, "rnd": 0.2, "random": 0.2, "utm_source": 0.6, "utm_medium": 0.6,
+      "utm_campaign": 0.6, "utm_content": 0.6, "utm_term": 0.6, "campaign": 0.4, "campaignid": 0.5, "campaign_id": 0.5,
+      "cid": 0.3, "creative": 0.4, "creativeid": 0.6, "creative_id": 0.6, "crid": 0.6, "adid": 0.8, "ad_id": 0.8,
+      "placement": 0.4, "placementid": 0.6, "clickid": 0.6, "gclid": 0.6, "fbclid": 0.6, "msclkid": 0.6, "dclid": 0.6,
+      "evt": 0.2, "ev": 0.2, "event": 0.2, "e": 0.1, "advertiser": 0.8, "advertiser_id": 0.8, "bid": 0.3,
+      "auction": 0.6, "dsp": 0.5, "ssp": 0.5
+    },
+    "queryValueTerms": {
+      "vast": 0.6, "vmap": 0.6, "xml_vast": 0.6, "xml_vast2": 0.6, "xml_vast3": 0.6, "xml_vast4": 0.6, "imp": 0.4,
+      "impression": 0.5, "click": 0.3, "quartile": 0.4, "firstquartile": 0.5, "midpoint": 0.4, "thirdquartile": 0.5,
+      "complete": 0.2, "preroll": 0.6, "midroll": 0.6, "postroll": 0.6, "ad": 0.3, "ads": 0.3
+    },
+    "macroPatterns": ["\\[[A-Z][A-Z_]{2,}\\]", "%5B[A-Z][A-Z_]{2,}%5D", "%%[A-Z][A-Z_]{2,}%%", "\\$\\{[A-Za-z_]{3,}\\}", "\\{\\{[A-Za-z_]{3,}\\}\\}", "__[A-Z][A-Z_]{2,}__"],
+    "macroWeight": 1.0,
+    "foreignOriginWeight": 0.15,
+    "trustedOriginWeight": -0.6,
+    "learnedHostWeight": 2.0,
+    "learnedPathWeight": 1.5
+  },
+  "markup": {
+    "adMarkupPatterns": ["<\\s*VAST[\\s>]", "<\\s*(vmap:)?VMAP[\\s>]", "<\\s*VideoAdServingTemplate", "<\\s*AdVerifications[\\s>]", "<\\s*Ad\\s+id\\s*="],
+    "adMarkupWeight": 1.5,
+    "htmlAdHints": [
+      "class\\s*=\\s*[\"'][^\"']*\\b(ad|ads|advert|advertisement|sponsor|sponsored|promo|banner|adslot)\\b",
+      "id\\s*=\\s*[\"'][^\"']*\\b(ad|ads|advert|sponsor|banner)\\b",
+      "data-ad[-\\w]*\\s*="
+    ],
+    "htmlAdHintWeight": 0.6
+  },
+  "hls": {
+    "cueOutPrefixes": ["#EXT-X-CUE-OUT"],
+    "cueOutContPrefixes": ["#EXT-X-CUE-OUT-CONT"],
+    "cueInPrefixes": ["#EXT-X-CUE-IN"],
+    "spliceTagPrefixes": ["#EXT-X-CUE:", "#EXT-X-SCTE35:", "#EXT-X-SPLICEPOINT-SCTE35:", "#EXT-OATCLS-SCTE35:"],
+    "markerOnlyPrefixes": ["#EXT-X-ASSET:", "#EXT-X-PLACEMENT-OPPORTUNITY"],
+    "interstitialClasses": ["com.apple.hls.interstitial"],
+    "strongDateRangeTerms": ["ad", "ads", "advert", "advertisement", "sponsor", "sponsored", "promo", "commercial", "preroll", "midroll", "postroll", "interstitial"],
+    "weakDateRangeTerms": ["break", "avail", "splice", "scte35", "opportunity"],
+    "markerWeight": 1.5,
+    "foreignHostWeight": 0.4,
+    "foreignPathWeight": 0.25,
+    "namingOutlierWeight": 0.15,
+    "typicalAdDurationWeight": 0.1,
+    "maxTypicalAdSeconds": 120.0
+  },
+  "dash": {
+    "scte35Schemes": ["urn:scte:scte35"],
+    "adPeriodTerms": ["ad", "ads", "advert", "advertisement", "sponsor", "sponsored", "promo", "commercial", "preroll", "midroll", "postroll", "adbreak"]
+  },
+  "learning": {
+    "enabled": true,
+    "maxEntries": 500,
+    "expireDays": 60,
+    "neverLearnKeys": ["data", "items", "item", "results", "result", "content", "contents", "list", "entries", "entry", "meta", "metadata", "info", "config", "configuration", "settings", "value", "values", "payload", "response", "body", "extra", "extras", "misc", "other", "video", "videos", "lesson", "lessons", "media", "playback", "stream"]
+  }
+}

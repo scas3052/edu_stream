@@ -1,0 +1,60 @@
+{
+  "video": {
+    "id": "sci-states-of-matter",
+    "title": "States of Matter",
+    "description": "Solids, liquids and gases, and how matter changes from one state to another. Recorded in two parts.",
+    "category": "Chemistry",
+    "durationSeconds": 40,
+    "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-states-of-matter.jpg",
+    "streamUrl": "https://media.edustream.mock/hls/sci-states-of-matter/master_clean.m3u8",
+    "sourceUrl": "https://learn.edustream.mock/watch/sci-states-of-matter",
+    "teacher": "Dr. Chen",
+    "publishedAt": "2026-09-01",
+    "chapters": [
+      {
+        "title": "Three states",
+        "start": 0
+      },
+      {
+        "title": "Changing state",
+        "start": 20
+      }
+    ],
+    "license": {
+      "type": "CC BY-NC 4.0",
+      "creativeCommons": true
+    },
+    "related": [
+      {
+        "id": "sci-photosynthesis",
+        "title": "Photosynthesis Basics",
+        "category": "Biology",
+        "durationSeconds": 48,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-photosynthesis/master_clean.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-photosynthesis",
+        "teacher": "Ms. Rivera"
+      },
+      {
+        "id": "sci-newtons-laws",
+        "title": "Newton’s Three Laws of Motion",
+        "category": "Physics",
+        "durationSeconds": 40,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-newtons-laws.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-newtons-laws/master_clean.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-newtons-laws",
+        "teacher": "Mr. Okafor"
+      }
+    ]
+  },
+  "playback": {
+    "hls": "https://media.edustream.mock/hls/sci-states-of-matter/master_clean.m3u8",
+    "captions": [
+      {
+        "lang": "en",
+        "label": "English",
+        "url": "https://media.edustream.mock/captions/sci-states-of-matter.en.vtt"
+      }
+    ]
+  }
+}

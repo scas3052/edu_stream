@@ -1,0 +1,65 @@
+{
+  "video": {
+    "id": "sci-photosynthesis",
+    "title": "Photosynthesis Basics",
+    "description": "How plants capture sunlight and turn it into chemical energy. Covers chlorophyll, the light reactions and the Calvin cycle, with a quick recap at the end.",
+    "category": "Biology",
+    "durationSeconds": 48,
+    "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+    "streamUrl": "https://media.edustream.mock/hls/sci-photosynthesis/master_clean.m3u8",
+    "sourceUrl": "https://learn.edustream.mock/watch/sci-photosynthesis",
+    "teacher": "Ms. Rivera",
+    "publishedAt": "2026-09-01",
+    "chapters": [
+      {
+        "title": "Light reactions",
+        "start": 0
+      },
+      {
+        "title": "Calvin cycle",
+        "start": 24
+      }
+    ],
+    "license": {
+      "type": "CC BY-NC 4.0",
+      "creativeCommons": true
+    },
+    "related": [
+      {
+        "id": "sci-newtons-laws",
+        "title": "Newton’s Three Laws of Motion",
+        "category": "Physics",
+        "durationSeconds": 40,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-newtons-laws.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-newtons-laws/master_clean.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-newtons-laws",
+        "teacher": "Mr. Okafor"
+      },
+      {
+        "id": "sci-states-of-matter",
+        "title": "States of Matter",
+        "category": "Chemistry",
+        "durationSeconds": 40,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-states-of-matter.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-states-of-matter/master_clean.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-states-of-matter",
+        "teacher": "Dr. Chen"
+      }
+    ]
+  },
+  "playback": {
+    "hls": "https://media.edustream.mock/hls/sci-photosynthesis/master_clean.m3u8",
+    "captions": [
+      {
+        "lang": "en",
+        "label": "English",
+        "url": "https://media.edustream.mock/captions/sci-photosynthesis.en.vtt"
+      },
+      {
+        "lang": "es",
+        "label": "Español",
+        "url": "https://media.edustream.mock/captions/sci-photosynthesis.es.vtt"
+      }
+    ]
+  }
+}

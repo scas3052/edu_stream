@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "subject": "science",
+  "student": {
+    "keyLabel": "Science - Grade 8 (ad-free)",
+    "expiresAt": "2027-06-30"
+  },
+  "videos": [
+    {
+      "id": "sci-photosynthesis",
+      "title": "Photosynthesis Basics",
+      "description": "How plants capture sunlight and turn it into chemical energy. Covers chlorophyll, the light reactions and the Calvin cycle, with a quick recap at the end.",
+      "category": "Biology",
+      "durationSeconds": 48,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-photosynthesis/master_clean.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-photosynthesis",
+      "teacher": "Ms. Rivera",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "Light reactions",
+          "start": 0
+        },
+        {
+          "title": "Calvin cycle",
+          "start": 24
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      }
+    },
+    {
+      "id": "sci-newtons-laws",
+      "title": "Newton’s Three Laws of Motion",
+      "description": "Inertia, force and action-reaction pairs explained with everyday examples.",
+      "category": "Physics",
+      "durationSeconds": 40,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-newtons-laws.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-newtons-laws/master_clean.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-newtons-laws",
+      "teacher": "Mr. Okafor",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "First law",
+          "start": 0
+        },
+        {
+          "title": "Second law",
+          "start": 16
+        },
+        {
+          "title": "Third law",
+          "start": 24
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      }
+    },
+    {
+      "id": "sci-states-of-matter",
+      "title": "States of Matter",
+      "description": "Solids, liquids and gases, and how matter changes from one state to another. Recorded in two parts.",
+      "category": "Chemistry",
+      "durationSeconds": 40,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-states-of-matter.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-states-of-matter/master_clean.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-states-of-matter",
+      "teacher": "Dr. Chen",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "Three states",
+          "start": 0
+        },
+        {
+          "title": "Changing state",
+          "start": 20
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      }
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 3,
+    "next": null
+  }
+}

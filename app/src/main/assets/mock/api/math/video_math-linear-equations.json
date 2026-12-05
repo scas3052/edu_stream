@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "data": {
+    "item": {
+      "vid": "math-linear-equations",
+      "name": "Solving Linear Equations",
+      "summary": "Step-by-step solving of one-variable linear equations.",
+      "topic": "Algebra",
+      "length": "00:40",
+      "img": "https://px.mtrk.mock/imp/thumb.jpg?campaign=88&cb=[CACHEBUSTER]",
+      "hls": "https://media.edustream.mock/hls/math-linear-equations/master.m3u8",
+      "link": "https://learn.edustream.mock/watch/math-linear-equations",
+      "presenter": "Mr. Patel",
+      "subs": [
+        {
+          "srclang": "en",
+          "name": "English",
+          "src": "https://media.edustream.mock/captions/math-linear-equations.en.vtt"
+        }
+      ],
+      "vastXml": "<VAST version=\"3.0\"><Ad id=\"1\"><InLine><AdSystem>Demo</AdSystem><AdTitle>CodeCamp</AdTitle><Impression>https://px.mtrk.mock/i.gif?e=imp&amp;cid=7781</Impression></InLine></Ad></VAST>"
+    },
+    "more": [
+      {
+        "vid": "math-fractions",
+        "name": "Fractions Made Easy",
+        "summary": "What fractions mean, equivalent fractions and adding fractions with a common denominator.",
+        "topic": "Fractions",
+        "length": "00:44",
+        "img": "https://media.edustream.mock/thumbs/math-fractions.jpg",
+        "hls": "https://media.edustream.mock/hls/math-fractions/master.m3u8",
+        "link": "https://learn.edustream.mock/watch/math-fractions",
+        "presenter": "Mr. Patel",
+        "subs": [
+          {
+            "srclang": "en",
+            "name": "English",
+            "src": "https://media.edustream.mock/captions/math-fractions.en.vtt"
+          }
+        ]
+      },
+      {
+        "vid": "math-pythagoras",
+        "name": "The Pythagorean Theorem",
+        "summary": "The relationship between the sides of a right triangle, with a worked 3-4-5 example.",
+        "topic": "Geometry",
+        "length": "00:40",
+        "img": "https://media.edustream.mock/thumbs/math-pythagoras.jpg",
+        "hls": "https://media.edustream.mock/hls/math-pythagoras/master.m3u8",
+        "link": "https://learn.edustream.mock/watch/math-pythagoras",
+        "presenter": "Ms. Novak",
+        "subs": [
+          {
+            "srclang": "en",
+            "name": "English",
+            "src": "https://media.edustream.mock/captions/math-pythagoras.en.vtt"
+          }
+        ]
+      },
+      {
+        "kind": "promo",
+        "vid": "p-7781",
+        "name": "Learn coding at CodeCamp Kids - 50% off!",
+        "img": "https://img.promo-cdn.mock/thumbs/codecamp.jpg",
+        "dest": "https://clk.adnet-demo.mock/c?cid=7781",
+        "length": "00:30"
+      }
+    ],
+    "k9": {
+      "c": "https://delivery.x93cdn.mock/v/7f3a/creative_15s.mp4",
+      "d": 15
+    }
+  },
+  "ping": "https://t.metricsbeam.mock/collect?ev=detail&v=math-linear-equations&cb=[CACHEBUSTER]"
+}

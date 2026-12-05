@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2">
+  <Ad id="snack-preroll">
+    <InLine>
+      <AdSystem>DemoAdServer</AdSystem>
+      <AdTitle>SuperSnack Bars</AdTitle>
+      <Impression><![CDATA[https://px.mtrk.mock/i.gif?e=imp&cid=991&cb=[CACHEBUSTING]]]></Impression>
+      <Creatives>
+        <Creative>
+          <Linear skipoffset="00:00:05">
+            <Duration>00:00:06</Duration>
+            <TrackingEvents>
+              <Tracking event="start"><![CDATA[https://t.metricsbeam.mock/collect?ev=start&cid=991]]></Tracking>
+              <Tracking event="complete"><![CDATA[https://t.metricsbeam.mock/collect?ev=complete&cid=991]]></Tracking>
+            </TrackingEvents>
+            <VideoClicks><ClickThrough><![CDATA[https://clk.adnet-demo.mock/c?cid=991]]></ClickThrough></VideoClicks>
+            <MediaFiles>
+              <MediaFile delivery="streaming" type="application/x-mpegURL" width="640" height="360"><![CDATA[https://cdn.sponsorhub.mock/spots/snack/master.m3u8]]></MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

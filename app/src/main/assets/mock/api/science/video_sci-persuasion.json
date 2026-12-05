@@ -1,0 +1,100 @@
+{
+  "video": {
+    "id": "sci-persuasion",
+    "title": "The Science of Persuasion: How Ads Work",
+    "description": "A media-literacy lesson: the psychology behind advertising and how to spot persuasion techniques. (This lesson is about ads - it is not an ad!)",
+    "category": "Psychology",
+    "durationSeconds": 40,
+    "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-persuasion.jpg",
+    "streamUrl": "https://media.edustream.mock/hls/sci-persuasion/master.m3u8",
+    "sourceUrl": "https://learn.edustream.mock/watch/sci-persuasion",
+    "teacher": "Ms. Rivera",
+    "publishedAt": "2026-09-01",
+    "chapters": [
+      {
+        "title": "Attention",
+        "start": 0
+      },
+      {
+        "title": "Techniques",
+        "start": 18
+      }
+    ],
+    "license": {
+      "type": "CC BY-NC 4.0",
+      "creativeCommons": true
+    },
+    "monetization": {
+      "adSchedule": [
+        {
+          "startTime": 18,
+          "duration": 6,
+          "creative": "https://delivery.x93cdn.mock/v/7f3a/creative_15s.mp4",
+          "impression": "https://px.mtrk.mock/i.gif?e=imp&cid=88&cb=[CACHEBUSTER]"
+        }
+      ]
+    },
+    "related": [
+      {
+        "id": "sci-photosynthesis",
+        "title": "Photosynthesis Basics",
+        "category": "Biology",
+        "durationSeconds": 48,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-photosynthesis/master.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-photosynthesis",
+        "teacher": "Ms. Rivera"
+      },
+      {
+        "id": "sponsored-2",
+        "sponsored": true,
+        "title": "BrainBoost Pro - 7 day free trial",
+        "durationSeconds": 8,
+        "thumbnailUrl": "https://img.promo-cdn.mock/thumbs/brainboost.jpg",
+        "streamUrl": "https://cdn.sponsorhub.mock/spots/brainboost/master.m3u8"
+      },
+      {
+        "id": "sci-newtons-laws",
+        "title": "Newton’s Three Laws of Motion",
+        "category": "Physics",
+        "durationSeconds": 40,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-newtons-laws.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-newtons-laws/master.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-newtons-laws",
+        "teacher": "Mr. Okafor"
+      },
+      {
+        "id": "sci-states-of-matter",
+        "title": "States of Matter",
+        "category": "Chemistry",
+        "durationSeconds": 40,
+        "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-states-of-matter.jpg",
+        "streamUrl": "https://media.edustream.mock/hls/sci-states-of-matter/master.m3u8",
+        "sourceUrl": "https://learn.edustream.mock/watch/sci-states-of-matter",
+        "teacher": "Dr. Chen"
+      }
+    ]
+  },
+  "playback": {
+    "hls": "https://media.edustream.mock/hls/sci-persuasion/master.m3u8",
+    "captions": [
+      {
+        "lang": "en",
+        "label": "English",
+        "url": "https://media.edustream.mock/captions/sci-persuasion.en.vtt"
+      }
+    ],
+    "ads": {
+      "preroll": {
+        "mediaUrl": "https://cdn.sponsorhub.mock/spots/snack/master.m3u8",
+        "durationSeconds": 6,
+        "skippableAfter": 5
+      },
+      "vmap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<vmap:VMAP xmlns:vmap=\"http://www.iab.net/videosuite/vmap\" version=\"1.0\">\n  <vmap:AdBreak timeOffset=\"start\" breakType=\"linear\" breakId=\"preroll\">\n    <vmap:AdSource id=\"preroll-ad\" allowMultipleAds=\"false\" followRedirects=\"true\">\n      <vmap:AdTagURI templateType=\"vast3\"><![CDATA[https://ads.adnet-demo.mock/vast?pos=pre&correlator=[TIMESTAMP]]]></vmap:AdTagURI>\n    </vmap:AdSource>\n  </vmap:AdBreak>\n  <vmap:AdBreak timeOffset=\"00:00:20.000\" breakType=\"linear\" breakId=\"midroll-1\">\n    <vmap:AdSource id=\"midroll-ad\" allowMultipleAds=\"false\" followRedirects=\"true\">\n      <vmap:AdTagURI templateType=\"vast3\"><![CDATA[https://ads.adnet-demo.mock/vast?pos=mid&correlator=[TIMESTAMP]]]></vmap:AdTagURI>\n    </vmap:AdSource>\n  </vmap:AdBreak>\n</vmap:VMAP>\n"
+    }
+  },
+  "heartbeat": {
+    "url": "https://t.metricsbeam.mock/hb?v=sci-persuasion&cb=[CACHEBUSTER]",
+    "intervalSec": 10
+  }
+}

@@ -1,0 +1,562 @@
+[
+ {
+  "check": "science list: all 4 lessons kept",
+  "passed": true,
+  "detail": "{'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'}"
+ },
+ {
+  "check": "science list: sponsored items removed (sponsored-1, promo-1)",
+  "passed": true,
+  "detail": "{'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'}"
+ },
+ {
+  "check": "science list: no ad/tracking URLs or markup left",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "science list: deletion-only (nothing added or altered)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "science list: access/pagination fields untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "science details sci-photosynthesis: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'} removals=['$.video.adBreaks', '$.video.tracking', '$.video.related[1]', '$.playback.ads', '$.heartbeat']"
+ },
+ {
+  "check": "science details sci-newtons-laws: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'} removals=['$.video.adConfig', '$.video.related[1]', '$.playback.ads', '$.heartbeat']"
+ },
+ {
+  "check": "science details sci-states-of-matter: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'} removals=['$.video.overlay', '$.video.related[1]', '$.playback.ads', '$.heartbeat']"
+ },
+ {
+  "check": "science details sci-persuasion: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'sci-newtons-laws', 'sci-persuasion', 'sci-states-of-matter', 'sci-photosynthesis'} removals=['$.video.monetization', '$.video.related[1]', '$.playback.ads', '$.heartbeat']"
+ },
+ {
+  "check": "math list: all 3 lessons kept",
+  "passed": true,
+  "detail": "{'math-fractions', 'math-linear-equations', 'math-pythagoras'}"
+ },
+ {
+  "check": "math list: sponsored items removed (p-7781)",
+  "passed": true,
+  "detail": "{'math-fractions', 'math-linear-equations', 'math-pythagoras'}"
+ },
+ {
+  "check": "math list: no ad/tracking URLs or markup left",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math list: deletion-only (nothing added or altered)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math list: access/pagination fields untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math details math-fractions: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'math-fractions', 'math-linear-equations', 'math-pythagoras'} removals=['$.data.item.x_pl', '$.data.more[2]', '$.data.k9', '$.ping']"
+ },
+ {
+  "check": "math details math-pythagoras: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'math-fractions', 'math-linear-equations', 'math-pythagoras'} removals=['$.data.item.k9', '$.data.more[2]', '$.data.k9', '$.ping']"
+ },
+ {
+  "check": "math details math-linear-equations: ads removed, lesson + related lessons kept",
+  "passed": true,
+  "detail": "left=[] ids={'math-fractions', 'math-pythagoras', 'math-linear-equations'} removals=['$.data.item.vastXml', '$.data.more[2]', '$.data.k9', '$.ping']"
+ },
+ {
+  "check": "baked-in ad: API ad schedule captured for the safety net (sci-persuasion 18s+6s)",
+  "passed": true,
+  "detail": "{'sci-persuasion': [{'content_id': 'sci-persuasion', 'start': 18.0, 'duration': 6.0}]}"
+ },
+ {
+  "check": "learning: tracking host learned from removed data",
+  "passed": true,
+  "detail": "{'img.promo-cdn.mock': 'found in removed ad data ($.promotedContent)', 'clk.adnet-demo.mock': 'found in removed ad data ($.promotedContent)', 'px.mtrk.mock': 'found in removed ad data ($.promotedContent)', 'ads.adnet-demo.mock': 'found in removed ad data ($.videos[0].adBreaks)', 't.metricsbeam.mock': 'found in removed ad data ($.videos[0].tracking)', 'cdn.sponsorhub.mock': 'found in removed ad data ($.videos[2])', 'delivery.x93cdn.mock': 'found in removed ad data ($.videos[4].monetization)', 'www.iab.net': 'found in removed ad data ($.playback.ads)'}"
+ },
+ {
+  "check": "learning: lesson/API hosts never learned",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "ad-free response passes unchanged: api/clean/videos.json",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "ad-free response passes unchanged: api/clean/video_sci-photosynthesis.json",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "ad-free response passes unchanged: api/clean/video_sci-newtons-laws.json",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "ad-free response passes unchanged: api/clean/video_sci-states-of-matter.json",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "learning: obfuscated ad field 'k9' remembered",
+  "passed": true,
+  "detail": "{'overlay': 'ad container at $.videos[3].overlay', 'xpl': 'ad container at $.data.items[0].x_pl', 'k9': 'ad container at $.data.items[2].k9', 'slots': 'ad container at $.data.slots'}"
+ },
+ {
+  "check": "block other  https://ads.adnet-demo.mock/vast?iu=/edu/sci&correlator=[TIMESTAMP]",
+  "passed": true,
+  "detail": "got block score=6.15 ['ad macro placeholder in the URL', 'previously identified ad source (ads.adnet-demo.mock)', 'server name suggests ads/tracking (ads, adnet, adnetdemo)']"
+ },
+ {
+  "check": "block other  https://ads.adnet-demo.mock/vmap?content=x&correlator=123",
+  "passed": true,
+  "detail": "got block score=4.95 ['previously identified ad source (ads.adnet-demo.mock)', 'server name suggests ads/tracking (ads, adnet, adnetdemo)', 'ad/tracking words in the path (vmap)']"
+ },
+ {
+  "check": "block image  https://px.mtrk.mock/i.gif?e=imp&cid=991&cb=[CACHEBUSTER]",
+  "passed": true,
+  "detail": "got block score=5.25 ['ad macro placeholder in the URL', 'previously identified ad source (px.mtrk.mock)', 'server name suggests ads/tracking (px)']"
+ },
+ {
+  "check": "block image  https://px.mtrk.mock/imp/thumb.jpg?campaign=88&cb=[CACHEBUSTER]",
+  "passed": true,
+  "detail": "got block score=4.85 ['ad macro placeholder in the URL', 'previously identified ad source (px.mtrk.mock)', 'server name suggests ads/tracking (px)']"
+ },
+ {
+  "check": "block other  https://t.metricsbeam.mock/collect?ev=quartile&q=50",
+  "passed": true,
+  "detail": "got block score=4.45 ['previously identified ad source (t.metricsbeam.mock)', 'server name suggests ads/tracking (metricsbeam)', \"tracking-pixel style resource 'collect'\"]"
+ },
+ {
+  "check": "block other  https://t.metricsbeam.mock/ping",
+  "passed": true,
+  "detail": "got block score=3.95 ['previously identified ad source (t.metricsbeam.mock)', 'server name suggests ads/tracking (metricsbeam)', \"tracking-pixel style resource 'ping'\"]"
+ },
+ {
+  "check": "block other  https://clk.adnet-demo.mock/c?cid=552",
+  "passed": true,
+  "detail": "got block score=3.45 ['previously identified ad source (clk.adnet-demo.mock)', 'server name suggests ads/tracking (clk, adnet, adnetdemo)', 'ad-tag / tracking parameters (cid)']"
+ },
+ {
+  "check": "block image  https://img.promo-cdn.mock/banners/snack.jpg",
+  "passed": true,
+  "detail": "got block score=3.25 ['previously identified ad source (img.promo-cdn.mock)', 'server name suggests ads/tracking (promo)', 'ad/tracking words in the path (banners)']"
+ },
+ {
+  "check": "allow image  https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+  "passed": true,
+  "detail": "got allow score=0.00 ['lesson / API server']"
+ },
+ {
+  "check": "allow image  https://media.edustream.mock/thumbs/sci-persuasion.jpg",
+  "passed": true,
+  "detail": "got allow score=0.00 ['lesson / API server']"
+ },
+ {
+  "check": "allow api    https://api.edustream.mock/v1/videos",
+  "passed": true,
+  "detail": "got allow score=0.00 [\"app's own API call\"]"
+ },
+ {
+  "check": "allow player https://media.edustream.mock/hls/sci-photosynthesis/360p/seg_003.ts",
+  "passed": true,
+  "detail": "got allow score=0.00 ['lesson / API server']"
+ },
+ {
+  "check": "allow player https://media.edustream.mock/captions/sci-photosynthesis.en.vtt",
+  "passed": true,
+  "detail": "got allow score=0.00 ['lesson / API server']"
+ },
+ {
+  "check": "allow player https://cdn.example-university.edu/lectures/ads-and-society/seg_001.ts",
+  "passed": true,
+  "detail": "got allow score=0.85 ['ad/tracking words in the path (ads)', 'third-party server']"
+ },
+ {
+  "check": "allow image  https://images.example.org/courses/advertising-101/cover.jpg",
+  "passed": true,
+  "detail": "got allow score=1.10 ['ad/tracking words in the path (advertising, advertising101)', 'third-party server']"
+ },
+ {
+  "check": "SCTE-35 daterange_out_8s_hex: splice_insert out with break duration",
+  "passed": true,
+  "detail": "{'command': 5, 'out': True, 'duration': 8.0, 'seg_types': []}"
+ },
+ {
+  "check": "SCTE-35 oatcls_out_8s_b64: splice_insert out with break duration",
+  "passed": true,
+  "detail": "{'command': 5, 'out': True, 'duration': 8.0, 'seg_types': []}"
+ },
+ {
+  "check": "SCTE-35 splicepoint_out_8s_b64: splice_insert out with break duration",
+  "passed": true,
+  "detail": "{'command': 5, 'out': True, 'duration': 8.0, 'seg_types': []}"
+ },
+ {
+  "check": "sci-photosynthesis [360p]: ad segments removed (7 segs, 14s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (48.0s vs 48s)']"
+ },
+ {
+  "check": "sci-photosynthesis [360p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [360p]: length 48.0s matches the lesson (48s)",
+  "passed": true,
+  "detail": "48.0"
+ },
+ {
+  "check": "sci-photosynthesis [360p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [360p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [360p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-photosynthesis [240p]: ad segments removed (7 segs, 14s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (48.0s vs 48s)']"
+ },
+ {
+  "check": "sci-photosynthesis [240p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [240p]: length 48.0s matches the lesson (48s)",
+  "passed": true,
+  "detail": "48.0"
+ },
+ {
+  "check": "sci-photosynthesis [240p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [240p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis [240p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-newtons-laws [360p]: ad segments removed (3 segs, 6s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (40.0s vs 40s)']"
+ },
+ {
+  "check": "sci-newtons-laws [360p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [360p]: length 40.0s matches the lesson (40s)",
+  "passed": true,
+  "detail": "40.0"
+ },
+ {
+  "check": "sci-newtons-laws [360p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [360p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [360p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-newtons-laws [240p]: ad segments removed (3 segs, 6s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (40.0s vs 40s)']"
+ },
+ {
+  "check": "sci-newtons-laws [240p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [240p]: length 40.0s matches the lesson (40s)",
+  "passed": true,
+  "detail": "40.0"
+ },
+ {
+  "check": "sci-newtons-laws [240p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [240p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws [240p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-states-of-matter [360p]: interstitial ad tag removed, lesson untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [360p]: legitimate discontinuity preserved",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [360p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [360p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-states-of-matter [240p]: interstitial ad tag removed, lesson untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [240p]: legitimate discontinuity preserved",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [240p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter [240p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-persuasion [360p]: no stream markers -> playlist left unchanged (safety net handles it)",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "sci-persuasion [240p]: no stream markers -> playlist left unchanged (safety net handles it)",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math-fractions [360p]: ad segments removed (7 segs, 14s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (44.0s vs 44s)']"
+ },
+ {
+  "check": "math-fractions [360p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [360p]: length 44.0s matches the lesson (44s)",
+  "passed": true,
+  "detail": "44.0"
+ },
+ {
+  "check": "math-fractions [360p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [360p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [360p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math-fractions [240p]: ad segments removed (7 segs, 14s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (44.0s vs 44s)']"
+ },
+ {
+  "check": "math-fractions [240p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [240p]: length 44.0s matches the lesson (44s)",
+  "passed": true,
+  "detail": "44.0"
+ },
+ {
+  "check": "math-fractions [240p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [240p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions [240p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math-pythagoras [360p]: ad segments removed (4 segs, 8s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (40.0s vs 40s)']"
+ },
+ {
+  "check": "math-pythagoras [360p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [360p]: length 40.0s matches the lesson (40s)",
+  "passed": true,
+  "detail": "40.0"
+ },
+ {
+  "check": "math-pythagoras [360p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [360p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [360p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math-pythagoras [240p]: ad segments removed (4 segs, 8s)",
+  "passed": true,
+  "detail": "[] notes=['stream length now matches the lesson (40.0s vs 40s)']"
+ },
+ {
+  "check": "math-pythagoras [240p]: every lesson segment kept, in order",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [240p]: length 40.0s matches the lesson (40s)",
+  "passed": true,
+  "detail": "40.0"
+ },
+ {
+  "check": "math-pythagoras [240p]: ad markers gone",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [240p]: cleaned stream decodes end-to-end (ffmpeg)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras [240p]: ad-free variant passes byte-for-byte",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "check": "math-linear-equations [360p]: ad-free playlist passes byte-for-byte",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-linear-equations [240p]: ad-free playlist passes byte-for-byte",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-photosynthesis: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-newtons-laws: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-states-of-matter: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "sci-persuasion: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-fractions: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-pythagoras: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "math-linear-equations: master playlist untouched",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "live playlist: ad removed and media sequence numbers stay consistent across refreshes",
+  "passed": true,
+  "detail": "{'https://media.edustream.mock/live/c100.ts': 100, 'https://media.edustream.mock/live/c102.ts': 101, 'https://media.edustream.mock/live/c103.ts': 102} {'https://media.edustream.mock/live/c102.ts': 101, 'https://media.edustream.mock/live/c103.ts': 102, 'https://media.edustream.mock/live/c104.ts': 103}"
+ },
+ {
+  "check": "baked-in ad: stream 46.0s = lesson 40s + declared ads 6s -> safety net will skip 18s-24s",
+  "passed": true,
+  "detail": "46.0 vs 46.0"
+ }
+]

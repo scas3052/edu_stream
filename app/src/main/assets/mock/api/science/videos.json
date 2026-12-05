@@ -1,0 +1,201 @@
+{
+  "status": "ok",
+  "subject": "science",
+  "student": {
+    "keyLabel": "Science - Grade 8",
+    "expiresAt": "2027-06-30"
+  },
+  "promotedContent": [
+    {
+      "id": "promo-1",
+      "type": "sponsored",
+      "title": "SuperSnack Bars - fuel your study!",
+      "thumbnail": "https://img.promo-cdn.mock/banners/snack.jpg",
+      "clickThroughUrl": "https://clk.adnet-demo.mock/c?cid=991&dest=https%3A%2F%2Fsnacks.example",
+      "impressionUrl": "https://px.mtrk.mock/i.gif?e=imp&cid=991&cb=[CACHEBUSTER]"
+    }
+  ],
+  "videos": [
+    {
+      "id": "sci-photosynthesis",
+      "title": "Photosynthesis Basics",
+      "description": "How plants capture sunlight and turn it into chemical energy. Covers chlorophyll, the light reactions and the Calvin cycle, with a quick recap at the end.",
+      "category": "Biology",
+      "durationSeconds": 48,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-photosynthesis.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-photosynthesis/master.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-photosynthesis",
+      "teacher": "Ms. Rivera",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "Light reactions",
+          "start": 0
+        },
+        {
+          "title": "Calvin cycle",
+          "start": 24
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      },
+      "adBreaks": [
+        {
+          "offset": "start",
+          "vastUrl": "https://ads.adnet-demo.mock/vast?iu=/edu/science&sz=640x360&correlator=[TIMESTAMP]"
+        },
+        {
+          "offset": 24,
+          "vastUrl": "https://ads.adnet-demo.mock/vast?iu=/edu/science&vpos=midroll&correlator=[TIMESTAMP]"
+        }
+      ],
+      "tracking": {
+        "impressionPixels": [
+          "https://px.mtrk.mock/i.gif?e=view&v=sci-photosynthesis&cb=[CACHEBUSTER]"
+        ],
+        "quartileBeacons": {
+          "firstQuartile": "https://t.metricsbeam.mock/collect?ev=firstQuartile&v=sci-photosynthesis",
+          "midpoint": "https://t.metricsbeam.mock/collect?ev=midpoint&v=sci-photosynthesis",
+          "thirdQuartile": "https://t.metricsbeam.mock/collect?ev=thirdQuartile&v=sci-photosynthesis",
+          "complete": "https://t.metricsbeam.mock/collect?ev=complete&v=sci-photosynthesis"
+        }
+      }
+    },
+    {
+      "id": "sci-newtons-laws",
+      "title": "Newton’s Three Laws of Motion",
+      "description": "Inertia, force and action-reaction pairs explained with everyday examples.",
+      "category": "Physics",
+      "durationSeconds": 40,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-newtons-laws.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-newtons-laws/master.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-newtons-laws",
+      "teacher": "Mr. Okafor",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "First law",
+          "start": 0
+        },
+        {
+          "title": "Second law",
+          "start": 16
+        },
+        {
+          "title": "Third law",
+          "start": 24
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      },
+      "adConfig": {
+        "vmapUrl": "https://ads.adnet-demo.mock/vmap?content=sci-newtons-laws&correlator=[TIMESTAMP]",
+        "skipOffset": 5,
+        "frequencyCap": 3
+      }
+    },
+    {
+      "id": "sponsored-1",
+      "isSponsored": true,
+      "title": "Ace every exam with BrainBoost Pro!",
+      "description": "Sponsored",
+      "category": "Biology",
+      "durationSeconds": 8,
+      "thumbnailUrl": "https://img.promo-cdn.mock/thumbs/brainboost.jpg",
+      "streamUrl": "https://cdn.sponsorhub.mock/spots/brainboost/master.m3u8",
+      "clickThrough": "https://clk.adnet-demo.mock/c?cid=552"
+    },
+    {
+      "id": "sci-states-of-matter",
+      "title": "States of Matter",
+      "description": "Solids, liquids and gases, and how matter changes from one state to another. Recorded in two parts.",
+      "category": "Chemistry",
+      "durationSeconds": 40,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-states-of-matter.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-states-of-matter/master.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-states-of-matter",
+      "teacher": "Dr. Chen",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "Three states",
+          "start": 0
+        },
+        {
+          "title": "Changing state",
+          "start": 20
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      },
+      "overlay": {
+        "html": "<div class=\"ad-banner\"><a href=\"https://clk.adnet-demo.mock/c?cid=17\"><img src=\"https://img.promo-cdn.mock/banners/snack.jpg\"></a></div>",
+        "showAt": 10
+      }
+    },
+    {
+      "id": "sci-persuasion",
+      "title": "The Science of Persuasion: How Ads Work",
+      "description": "A media-literacy lesson: the psychology behind advertising and how to spot persuasion techniques. (This lesson is about ads - it is not an ad!)",
+      "category": "Psychology",
+      "durationSeconds": 40,
+      "thumbnailUrl": "https://media.edustream.mock/thumbs/sci-persuasion.jpg",
+      "streamUrl": "https://media.edustream.mock/hls/sci-persuasion/master.m3u8",
+      "sourceUrl": "https://learn.edustream.mock/watch/sci-persuasion",
+      "teacher": "Ms. Rivera",
+      "publishedAt": "2026-09-01",
+      "chapters": [
+        {
+          "title": "Attention",
+          "start": 0
+        },
+        {
+          "title": "Techniques",
+          "start": 18
+        }
+      ],
+      "license": {
+        "type": "CC BY-NC 4.0",
+        "creativeCommons": true
+      },
+      "monetization": {
+        "adSchedule": [
+          {
+            "startTime": 18,
+            "duration": 6,
+            "creative": "https://delivery.x93cdn.mock/v/7f3a/creative_15s.mp4",
+            "impression": "https://px.mtrk.mock/i.gif?e=imp&cid=88&cb=[CACHEBUSTER]"
+          }
+        ]
+      }
+    }
+  ],
+  "banner": {
+    "imageUrl": "https://img.promo-cdn.mock/banners/backtoschool.jpg",
+    "link": "https://clk.adnet-demo.mock/c?cid=303",
+    "advertiser": "BackToSchool Co."
+  },
+  "analytics": {
+    "beacons": [
+      "https://t.metricsbeam.mock/collect?ev=list_view&uid=[UID]"
+    ],
+    "sessionPing": "https://t.metricsbeam.mock/ping"
+  },
+  "experiments": {
+    "adsEnabled": true,
+    "adFrequencyCap": 3,
+    "newPlayerUi": false
+  },
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 4,
+    "next": null
+  }
+}

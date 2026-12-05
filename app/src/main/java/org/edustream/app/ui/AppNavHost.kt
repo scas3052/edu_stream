@@ -14,6 +14,7 @@ import org.edustream.app.ui.onboarding.KeyEntryScreen
 import org.edustream.app.ui.settings.AdBlockerDemoTools
 import org.edustream.app.ui.settings.DeveloperScreen
 import org.edustream.app.ui.settings.SettingsScreen
+import org.edustream.app.ui.settings.YouTubeTestScreen
 import org.edustream.app.ui.watch.WatchScreen
 
 object Routes {
@@ -23,6 +24,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val DEVELOPER = "developer"
     const val AD_BLOCKER = "adblocker"
+    const val YOUTUBE = "youtube"
     fun key(change: Boolean) = "key?change=$change"
     fun watch(id: String) = "watch/${android.net.Uri.encode(id)}"
 }
@@ -72,12 +74,16 @@ fun AppNavHost(graph: AppGraph) {
             DeveloperScreen(
                 onBack = { nav.popBackStack() },
                 onOpenAdBlocker = { nav.navigate(Routes.AD_BLOCKER) },
+                onOpenYouTube = { nav.navigate(Routes.YOUTUBE) },
                 onConnectionChanged = {
                     nav.navigate(Routes.key(change = false)) {
                         popUpTo(nav.graph.id) { inclusive = true }
                     }
                 },
             )
+        }
+        composable(Routes.YOUTUBE) {
+            YouTubeTestScreen(onBack = { nav.popBackStack() })
         }
         composable(Routes.AD_BLOCKER) {
             // AdGuard: the ad blocker's debug screen (+ demo-mode tools)

@@ -58,7 +58,7 @@ import org.edustream.app.ui.LocalGraph
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DeveloperScreen(onBack: () -> Unit, onOpenAdBlocker: () -> Unit, onConnectionChanged: () -> Unit) {
+fun DeveloperScreen(onBack: () -> Unit, onOpenAdBlocker: () -> Unit, onOpenYouTube: () -> Unit, onConnectionChanged: () -> Unit) {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val demo by graph.settings.demoMode.flow.collectAsStateWithLifecycle()
@@ -77,6 +77,9 @@ fun DeveloperScreen(onBack: () -> Unit, onOpenAdBlocker: () -> Unit, onConnectio
             Header("Ad blocker")
             SwitchRow("Ad blocking", "Removes ads from API responses, video streams and outgoing requests", adBlocking) { graph.adGuard.setEnabled(it) }
             Row2("Ad blocker debug view", "What was blocked, self-test, learned sources, detection rules", onClick = onOpenAdBlocker)
+
+            Header("YouTube")
+            Row2("YouTube test", "Play any YouTube video in YouTube's official embedded player (its ads play as normal)", onClick = onOpenYouTube)
 
             Header("Demo mode")
             SwitchRow(

@@ -151,6 +151,6 @@ fun YouTubePlayerScreen(videoId: String, onBack: () -> Unit) {
                 }
             }
         }
-        FullscreenOverlay(fullscreen)
+        FullscreenBackHandler(fullscreen)
     }
 }

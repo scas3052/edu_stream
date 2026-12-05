@@ -1,18 +1,24 @@
 package org.edustream.app.ui.youtube
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
 import android.graphics.Color as AndroidColor
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,27 +28,81 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
-/** Holds the full-screen view the embedded player asks us to show (its fullscreen button). */
-class FullscreenState {
-    var view by mutableStateOf<View?>(null)
-    var callback: WebChromeClient.CustomViewCallback? = null
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
 
-    fun exit() {
-        callback?.onCustomViewHidden()
-        callback = null
+/**
+ * Full-screen mode for the embedded player. The player's view goes straight into the window (not through Compose),
+ * so the video keeps playing, the screen turns to landscape and the system bars hide; leaving restores all of it.
+ */
+class FullscreenState(private val activity: Activity?) {
+    var active by mutableStateOf(false)
+        private set
+    private var view: View? = null
+    private var callback: WebChromeClient.CustomViewCallback? = null
+    private var previousOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+
+    fun show(customView: View, cb: WebChromeClient.CustomViewCallback) {
+        val a = activity
+        if (a == null || view != null) {
+            cb.onCustomViewHidden()
+            return
+        }
+        view = customView
+        callback = cb
+        previousOrientation = a.requestedOrientation
+        a.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        customView.setBackgroundColor(AndroidColor.BLACK)
+        (a.window.decorView as ViewGroup).addView(
+            customView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+        )
+        WindowCompat.getInsetsController(a.window, a.window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+        active = true
+    }
+
+    /** The page left full screen by itself (the player's own button). */
+    fun hide() = leave(notifyPage = false)
+
+    /** Back was pressed or the screen is closing. */
+    fun exit() = leave(notifyPage = true)
+
+    private fun leave(notifyPage: Boolean) {
+        val v = view ?: return
+        val a = activity
+        (v.parent as? ViewGroup)?.removeView(v)
         view = null
+        if (notifyPage) callback?.onCustomViewHidden()
+        callback = null
+        if (a != null) {
+            a.requestedOrientation = previousOrientation
+            WindowCompat.getInsetsController(a.window, a.window.decorView).show(WindowInsetsCompat.Type.systemBars())
+        }
+        active = false
     }
 }
 
 @Composable
-fun rememberFullscreenState(): FullscreenState = remember { FullscreenState() }
+fun rememberFullscreenState(): FullscreenState {
+    val context = LocalContext.current
+    val state = remember { FullscreenState(context.findActivity()) }
+    DisposableEffect(state) { onDispose { state.exit() } }
+    return state
+}
 
-/** Put this last inside the screen's root Box so it can cover the whole screen and handle Back first. */
+/** Back leaves full screen first. */
 @Composable
-fun FullscreenOverlay(state: FullscreenState) {
-    BackHandler(enabled = state.view != null) { state.exit() }
-    state.view?.let { v -> AndroidView(factory = { v }, modifier = Modifier.fillMaxSize().background(Color.Black)) }
+fun FullscreenBackHandler(state: FullscreenState) {
+    BackHandler(enabled = state.active) { state.exit() }
 }
 
 private val ALLOWED_HOSTS = listOf("youtube.com", "youtube-nocookie.com", "google.com", "gstatic.com", "googlevideo.com", "ytimg.com")
@@ -85,13 +145,11 @@ fun YouTubeEmbed(videoId: String, fullscreen: FullscreenState, modifier: Modifie
                 }
                 webChromeClient = object : WebChromeClient() {
                     override fun onShowCustomView(view: View, callback: CustomViewCallback) {
-                        fullscreen.view = view
-                        fullscreen.callback = callback
+                        fullscreen.show(view, callback)
                     }
 
                     override fun onHideCustomView() {
-                        fullscreen.view = null
-                        fullscreen.callback = null
+                        fullscreen.hide()
                     }
                 }
             }

@@ -1,7 +1,6 @@
 package org.edustream.app.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -15,7 +14,6 @@ import org.edustream.app.ui.settings.AdBlockerDemoTools
 import org.edustream.app.ui.settings.DeveloperScreen
 import org.edustream.app.ui.settings.SettingsScreen
 import org.edustream.app.ui.watch.WatchScreen
-import org.edustream.app.ui.youtube.YouTubePlayerScreen
 
 object Routes {
     const val KEY = "key?change={change}"
@@ -24,17 +22,15 @@ object Routes {
     const val SETTINGS = "settings"
     const val DEVELOPER = "developer"
     const val AD_BLOCKER = "adblocker"
-    const val YOUTUBE_WATCH = "ytwatch/{id}"
     fun key(change: Boolean) = "key?change=$change"
     fun watch(id: String) = "watch/${android.net.Uri.encode(id)}"
-    fun youtubeWatch(id: String) = "ytwatch/${android.net.Uri.encode(id)}"
 }
 
 @Composable
 fun AppNavHost(graph: AppGraph) {
     val nav = rememberNavController()
-    val start = remember { if (graph.secureKeys.hasKey()) Routes.HOME else Routes.KEY }
-    NavHost(navController = nav, startDestination = start) {
+    // Always start on the tabs: with no key saved, the Lessons tab shows the key entry and YouTube stays usable.
+    NavHost(navController = nav, startDestination = Routes.HOME) {
         composable(Routes.KEY, arguments = listOf(navArgument("change") { type = NavType.BoolType; defaultValue = false })) { entry ->
             val changing = entry.arguments?.getBoolean("change") ?: false
             KeyEntryScreen(
@@ -51,7 +47,6 @@ fun AppNavHost(graph: AppGraph) {
         composable(Routes.HOME) {
             HomeContainer(
                 onOpenVideo = { nav.navigate(Routes.watch(it)) { launchSingleTop = true } },
-                onOpenYouTubeVideo = { nav.navigate(Routes.youtubeWatch(it)) { launchSingleTop = true } },
                 onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                 onChangeKey = { nav.navigate(Routes.key(change = true)) },
             )
@@ -66,7 +61,7 @@ fun AppNavHost(graph: AppGraph) {
                 onChangeKey = { nav.navigate(Routes.key(change = true)) },
                 onOpenDeveloper = { nav.navigate(Routes.DEVELOPER) },
                 onSignedOut = {
-                    nav.navigate(Routes.key(change = false)) {
+                    nav.navigate(Routes.HOME) {
                         popUpTo(nav.graph.id) { inclusive = true }
                     }
                 },
@@ -77,14 +72,11 @@ fun AppNavHost(graph: AppGraph) {
                 onBack = { nav.popBackStack() },
                 onOpenAdBlocker = { nav.navigate(Routes.AD_BLOCKER) },
                 onConnectionChanged = {
-                    nav.navigate(Routes.key(change = false)) {
+                    nav.navigate(Routes.HOME) {
                         popUpTo(nav.graph.id) { inclusive = true }
                     }
                 },
             )
-        }
-        composable(Routes.YOUTUBE_WATCH, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
-            YouTubePlayerScreen(videoId = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
         }
         composable(Routes.AD_BLOCKER) {
             // AdGuard: the ad blocker's debug screen (+ demo-mode tools)

@@ -43,16 +43,14 @@ On first launch the app asks for a key. With no server configured it runs in dem
 Lessons show a "Lesson time" clock, so you can see that ad removal never skips lesson content; ads are bright full
 screen "ADVERTISEMENT" spots with beeping audio, impossible to miss if one gets through.
 
-## 2b. YouTube tab (developer test)
+## 2b. Lessons and YouTube tabs
 
-The home screen has two bottom tabs: **Lessons** (the school library above) and **YouTube**, a small YouTube-style feed
-that plays videos in YouTube's own embedded player (WebView + official iframe embed). YouTube's ads play as normal and
-the app's ad blocker is not involved: this tab only shows that YouTube content can be shown and played inside the app.
-
-* Without a key it shows a starter list of public videos.
-* Tap the key icon and enter a YouTube Data API v3 key to get trending education videos, topic chips (Science, Math, ...)
-  and search. The key is stored only on the device and sent only to `googleapis.com`.
-* Paste a YouTube link into the search box to open that video directly.
+The app opens on two bottom tabs. **Lessons** shows the key entry until a key is saved, then the school's lessons.
+**YouTube** is YouTube's own mobile site inside the app (home, Explore, Shorts, search, comments, likes, sharing), so
+students can watch YouTube without leaving the app. YouTube's ads play as normal and the app's ad blocker is not involved
+(a WebView does not use the app's network stack). Back goes back inside YouTube; the player's fullscreen button works;
+links to other sites open in the browser. Google may refuse sign-in inside embedded browsers, so liking, commenting
+and subscribing may need the YouTube app. No API key is needed for this tab.
 
 ## 3. Check the ad blocker
 

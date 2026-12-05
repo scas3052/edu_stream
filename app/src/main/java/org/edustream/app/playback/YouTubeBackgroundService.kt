@@ -39,7 +39,8 @@ class YouTubeBackgroundService : MediaSessionService() {
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        session = MediaSession.Builder(this, player).setSessionActivity(openApp).build()
+        // Must differ from the lesson player's session: Media3 refuses two sessions with the same id in one process.
+        session = MediaSession.Builder(this, player).setId("youtube_partner_demo").setSessionActivity(openApp).build()
         scope.launch { web.state.collect { player.refresh() } }
     }
 

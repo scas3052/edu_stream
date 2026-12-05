@@ -48,6 +48,8 @@ class AppSettings(context: Context) {
     val captionsOn = BoolSetting(prefs, "captions_on", false)
     val pictureInPicture = BoolSetting(prefs, "pip", true)
     val backgroundPlay = BoolSetting(prefs, "background_play", true)
+    /** Partner demo only: lets the YouTube embed keep playing with a media notification. Off unless YouTube has approved the trial. */
+    val partnerBackgroundDemo = BoolSetting(prefs, "partner_bg_demo", false)
     val developerOptions = BoolSetting(prefs, "developer_options", BuildConfig.DEBUG)
 
     private val _captionLanguage = MutableStateFlow(prefs.getString("caption_lang", "en") ?: "en")

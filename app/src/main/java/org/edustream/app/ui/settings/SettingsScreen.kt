@@ -44,6 +44,7 @@ fun SettingsScreen(onBack: () -> Unit, onChangeKey: () -> Unit, onOpenDeveloper:
     val captions by s.captionsOn.flow.collectAsStateWithLifecycle()
     val pip by s.pictureInPicture.flow.collectAsStateWithLifecycle()
     val background by s.backgroundPlay.flow.collectAsStateWithLifecycle()
+    val partner by s.partnerBackgroundDemo.flow.collectAsStateWithLifecycle()
     val developer by s.developerOptions.flow.collectAsStateWithLifecycle()
     var versionTaps by remember { mutableIntStateOf(0) }
 
@@ -71,6 +72,16 @@ fun SettingsScreen(onBack: () -> Unit, onChangeKey: () -> Unit, onOpenDeveloper:
             item { SwitchRow("Background play", "Keep the sound playing when the app is in the background or the screen is locked", background) { s.backgroundPlay.set(it) } }
             if (developer) {
                 item { Header("Developer") }
+                item {
+                    SwitchRow(
+                        "Partner demo: YouTube background play",
+                        "Experimental. Keeps YouTube videos playing in the background with a notification. Use only for the approved YouTube trial.",
+                        partner,
+                    ) {
+                        s.partnerBackgroundDemo.set(it)
+                        if (!it) graph.ytSession.shutdown()
+                    }
+                }
                 item { Row2("Developer options", "Ad blocker, demo mode, API connection", onClick = onOpenDeveloper) }
             }
             item { Header("About") }

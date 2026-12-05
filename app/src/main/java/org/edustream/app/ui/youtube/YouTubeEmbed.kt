@@ -31,6 +31,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import org.edustream.app.ui.LocalGraph
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -122,15 +126,47 @@ fun YouTubeEmbed(videoId: String, fullscreen: FullscreenState, modifier: Modifie
     val context = LocalContext.current
     val origin = "https://${context.packageName}"
     val reportError by rememberUpdatedState(onError)
+    val graph = LocalGraph.current
+    // Partner demo: the page lives in the app-wide session so it survives this screen (and keeps playing in the background).
+    val session = if (graph.settings.partnerBackgroundDemo.value) graph.ytSession else null
+    var webView by remember { mutableStateOf<WebView?>(null) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    // YouTube's terms don't allow playback while the player isn't visible: stop when the app is hidden
+    // (picture-in-picture keeps the player visible, so it keeps playing there).
+    DisposableEffect(lifecycleOwner, webView) {
+        val web = webView
+        val activity = context.findActivity()
+        val observer = LifecycleEventObserver { _, event ->
+            if (session != null) return@LifecycleEventObserver
+            when (event) {
+                Lifecycle.Event.ON_STOP -> if (web != null && activity?.isInPictureInPictureMode != true) {
+                    web.evaluateJavascript("document.querySelectorAll('video').forEach(function(v){v.pause()})", null)
+                    web.onPause()
+                }
+                Lifecycle.Event.ON_START -> web?.onResume()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     AndroidView(
         modifier = modifier.background(Color.Black),
         factory = { ctx ->
-            WebView(ctx).apply {
+            (if (session != null) session.acquire(ctx) else WebView(ctx)).apply {
+                webView = this
                 setBackgroundColor(AndroidColor.BLACK)
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
                 webViewClient = object : WebViewClient() {
+                    override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                        session?.inject(view)
+                    }
+
+                    override fun onPageFinished(view: WebView, url: String?) {
+                        session?.inject(view)
+                    }
                     // Stay on YouTube: any other link opened from the player is ignored.
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                         request.isForMainFrame && !isAllowedHost(request.url.host)
@@ -161,6 +197,9 @@ fun YouTubeEmbed(videoId: String, fullscreen: FullscreenState, modifier: Modifie
                 web.loadUrl(url, mapOf("Referer" to origin))
             }
         },
-        onRelease = { it.destroy() },
+        onRelease = {
+            webView = null
+            if (session != null) session.release(it) else it.destroy()
+        },
     )
 }

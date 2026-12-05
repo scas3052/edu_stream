@@ -18,6 +18,7 @@ import org.edustream.app.data.mock.MockBackend
 import org.edustream.app.data.youtube.YouTubeRepository
 import org.edustream.app.playback.MediaItemFactory
 import org.edustream.app.playback.PlaybackUiPresence
+import org.edustream.app.playback.YouTubeWebSession
 
 /** Manual dependency container (one per process). */
 class AppGraph(app: Application) {
@@ -39,6 +40,7 @@ class AppGraph(app: Application) {
     val youtube = YouTubeRepository(app)
     val mediaItems = MediaItemFactory(repository)
     val uiPresence = PlaybackUiPresence()
+    val ytSession = YouTubeWebSession(app)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 

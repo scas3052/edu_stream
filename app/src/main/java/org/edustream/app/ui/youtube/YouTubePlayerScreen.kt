@@ -29,6 +29,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,10 +42,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import org.edustream.app.data.youtube.YtVideo
 import org.edustream.app.data.youtube.subtitle
 import org.edustream.app.ui.LocalGraph
+import org.edustream.app.ui.LocalMainActivity
 
 /** Watch page: YouTube's embedded player on top, then "Up next" recommended from the watch history. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,6 +63,28 @@ fun YouTubePlayerScreen(videoId: String, onBack: () -> Unit) {
     var playerError by remember { mutableStateOf<String?>(null) }
     val fullscreen = rememberFullscreenState()
     val watchUrl = "https://www.youtube.com/watch?v=$current"
+    val activity = LocalMainActivity.current
+    val inPip by activity.inPip.collectAsStateWithLifecycle()
+
+    // Partner demo: mirror this player to the media-notification service so it can keep playing in the background.
+    val graph = LocalGraph.current
+    val partnerDemo = graph.settings.partnerBackgroundDemo.value
+    LaunchedEffect(current, partnerDemo) {
+        if (partnerDemo) {
+            graph.ytSession.setVideo(current)
+            graph.ytSession.connect()
+        }
+    }
+    LaunchedEffect(video, partnerDemo) {
+        val v = video
+        if (partnerDemo && v != null) graph.ytSession.setMetadata(v.title, v.channel, v.thumbnail)
+    }
+
+    // Leaving the app shrinks the (still visible) YouTube player into picture-in-picture.
+    DisposableEffect(Unit) {
+        activity.updatePip(true, 16f / 9f)
+        onDispose { activity.updatePip(false, null) }
+    }
 
     LaunchedEffect(current) {
         video = null
@@ -91,14 +116,19 @@ fun YouTubePlayerScreen(videoId: String, onBack: () -> Unit) {
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(topBar = {
-            TopAppBar(
+            if (!inPip) TopAppBar(
                 title = { Text(video?.title ?: "YouTube", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
             )
         }) { padding ->
             Column(Modifier.fillMaxSize().padding(padding)) {
-                YouTubeEmbed(current, fullscreen, Modifier.fillMaxWidth().aspectRatio(16f / 9f), onError = { playerError = it })
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+                // Same position in both modes, so the web page isn't reloaded when entering / leaving picture-in-picture.
+                YouTubeEmbed(
+                    current, fullscreen,
+                    if (inPip) Modifier.fillMaxSize() else Modifier.fillMaxWidth().aspectRatio(16f / 9f),
+                    onError = { playerError = it },
+                )
+                if (!inPip) LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
                     item {
                         Column(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             video?.let { v ->

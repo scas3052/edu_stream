@@ -44,5 +44,15 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+
+        <!-- Partner demo: media notification for the YouTube embed (only used when Settings > Partner demo is on). -->
+        <service
+            android:name=".playback.YouTubeBackgroundService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
